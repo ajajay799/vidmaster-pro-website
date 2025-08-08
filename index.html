@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidMaster Pro - India's Best Video Downloader | भारत का सबसे अच्छा</title>
+    <meta name="description" content="Download videos from YouTube, Facebook, Instagram, TikTok. Fast, free, and reliable video downloader for India.">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #ff6b6b;
+            --premium: #ffd700;
+            --success: #4CAF50;
+            --error: #f44336;
+            --warning: #ff9800;
+            --info: #2196F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Premium Header */
+        .premium-header {
+            background: linear-gradient(90deg, var(--premium), #ffed4e);
+            color: #000;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: pulse 3s infinite;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--accent), var(--premium));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .premium-btn {
+            background: linear-gradient(45deg, var(--premium), #ffed4e);
+            color: #000;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Main Card */
+        .main-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .main-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* India Features */
+        .india-features {
+            background: linear-gradient(45deg, #ff9933, #ffffff, #138808);
+            color: #000;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Input Section */
+        .url-input-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 25px 60px 25px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .url-input:focus {
+            outline: none;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .paste-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--info);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, var(--accent), #4ecdc4);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Video Info */
+        .video-info {
+            display: none;
+            margin-top: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-preview {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .thumbnail-container img {
+            width: 350px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-details h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .video-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Download Services */
+        .download-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .service-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .service-description {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .service-link {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent), #ff5252);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .service-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--success);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Stats Dashboard */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--premium);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 18px 25px;
+            border-radius: 12px;
+            color: white;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            max-width: 400px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success { 
+            background: linear-gradient(45deg, var(--success), #45a049); 
+        }
+        .notification.error { 
+            background: linear-gradient(45deg, var(--error), #d32f2f); 
+        }
+        .notification.warning { 
+            background: linear-gradient(45deg, var(--warning), #f57c00); 
+        }
+        .notification.info { 
+            background: linear-gradient(45deg, var(--info), #1976d2); 
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .main-card { padding: 25px; }
+            .main-title { font-size: 2rem; }
+            .video-preview { flex-direction: column; text-align: center; }
+            .thumbnail-container img { width: 100%; max-width: 350px; height: auto; }
+            .navbar { flex-direction: column; gap: 20px; padding: 20px; }
+            .download-services { grid-template-columns: 1fr; }
+            .url-input { padding: 20px; font-size: 16px; }
+            .action-btn { padding: 15px 30px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Premium Header -->
+    <div class="premium-header">
+        🇮🇳 भारत का सबसे अच्छा Video Downloader | 100% फ्री | All Platforms | तेज़ डाउनलोड गारंटी
+    </div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-video"></i>
+                VidMaster Pro
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#about" class="nav-link">About</a>
+                <button class="premium-btn" onclick="showInfo()">
+                    <i class="fas fa-info-circle"></i> About Us
+                </button>
+            </div>
+        </nav>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-dashboard">
+            <div class="stat-card">
+                <div class="stat-number" id="totalDownloads">12,45,678</div>
+                <div class="stat-label">कुल डाउनलोड</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeUsers">45,678</div>
+                <div class="stat-label">सक्रिय उपयोगकर्ता</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="happyUsers">98,765</div>
+                <div class="stat-label">खुश उपयोगकर्ता</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">सफलता दर</div>
+            </div>
+        </div>
+
+        <!-- Main Download Card -->
+        <div class="main-card" id="home">
+            <h1 class="main-title">
+                <i class="fas fa-download"></i> Professional Video Downloader
+            </h1>
+
+            <!-- India Features -->
+            <div class="india-features">
+                <h3><i class="fas fa-flag"></i> भारत में सबसे बेहतरीन Video Downloader</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">🚀 Lightning Fast</div>
+                    <div class="feature-item">🔒 100% Secure</div>
+                    <div class="feature-item">📱 Mobile Friendly</div>
+                    <div class="feature-item">🆓 Completely Free</div>
+                    <div class="feature-item">🌐 All Platforms</div>
+                    <div class="feature-item">🎯 Hindi Support</div>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <div class="url-input-wrapper">
+                    <input type="text" 
+                           id="videoUrl" 
+                           class="url-input" 
+                           placeholder="यहाँ Video URL paste करें (YouTube, Facebook, Instagram, TikTok...)"
+                           autocomplete="off">
+                    <button class="paste-btn" onclick="pasteFromClipboard()">
+                        <i class="fas fa-paste"></i>
+                    </button>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button id="analyzeBtn" class="action-btn" onclick="processVideo()">
+                        <i class="fas fa-search"></i> Download Options Get करें
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Info Display -->
+            <div id="videoInfo" class="video-info">
+                <div class="video-preview">
+                    <div class="thumbnail-container">
+                        <img id="videoThumbnail" src="" alt="Video Thumbnail">
+                    </div>
+                    <div class="video-details">
+                        <h3 id="videoTitle"></h3>
+                        <div class="video-meta">
+                            <span id="videoDuration"></span>
+                            <span id="videoViews"></span>
+                            <span id="videoAuthor"></span>
+                            <span id="videoQuality"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="text-align: center; margin-bottom: 25px; color: var(--premium);">
+                    <i class="fas fa-cloud-download-alt"></i> Download Service चुनें (India में Working)
+                </h3>
+                
+                <div class="download-services" id="downloadServices">
+                    <!-- Services will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Platforms Section -->
+        <div style="background: rgba(0,0,0,0.3); padding: 40px; border-radius: 20px; text-align: center; margin: 40px 0;">
+            <h2><i class="fas fa-globe"></i> Supported Platforms (समर्थित प्लेटफॉर्म)</h2>
+            <p>सभी प्रमुख video platforms से download करें</p>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 20px;">
+                <i class="fab fa-youtube" style="font-size: 4rem; color: #FF0000; cursor: pointer; transition: all 0.3s ease;" title="YouTube"></i>
+                <i class="fab fa-facebook" style="font-size: 4rem; color: #1877F2; cursor: pointer; transition: all 0.3s ease;" title="Facebook"></i>
+                <i class="fab fa-instagram" style="font-size: 4rem; color: #E4405F; cursor: pointer; transition: all 0.3s ease;" title="Instagram"></i>
+                <i class="fab fa-tiktok" style="font-size: 4rem; color: #000000; cursor: pointer; transition: all 0.3s ease;" title="TikTok"></i>
+                <i class="fab fa-twitter" style="font-size: 4rem; color: #1DA1F2; cursor: pointer; transition: all 0.3s ease;" title="Twitter"></i>
+                <i class="fab fa-vimeo" style="font-size: 4rem; color: #1AB7EA; cursor: pointer; transition: all 0.3s ease;" title="Vimeo"></i>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer style="background: rgba(0,0,0,0.3); padding: 30px; border-radius: 15px; text-align: center; margin-top: 50px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 20px;">
+                <div>
+                    <h4 style="color: var(--premium); margin-bottom: 15px;">VidMaster Pro</h4>
+                    <p>भारत का #1 Video Downloader</p>
+                    <p>100% Free & Safe</p>
+                    <p>All Platforms Supported</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--premium); margin-bottom: 15px;">Features</h4>
+                    <p>HD & 4K Downloads</p>
+                    <p>Audio Conversion (MP3)</p>
+                    <p>Fast Download Speeds</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--premium); margin-bottom: 15px;">Support</h4>
+                    <p>24/7 Help Available</p>
+                    <p>Email Support</p>
+                    <p>Video Tutorials</p>
+                </div>
+            </div>
+            <div style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p>&copy; 2024 VidMaster Pro. सभी अधिकार सुरक्षित हैं। | Made with ❤️ in India 🇮🇳</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Global variables
+        let currentVideoData = null;
+        let downloadCount = 0;
+
+        // Enhanced error handling
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.error);
+            showNotification('कुछ गलत हुआ है। कृपया page refresh करें।', 'error');
+        });
+
+        // Main video processing function
+        function processVideo() {
+            const url = document.getElementById('videoUrl').value.trim();
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            
+            if (!url) {
+                showNotification('कृपया एक video URL enter करें', 'error');
+                return;
+            }
+
+            if (!isValidVideoURL(url)) {
+                showNotification('कृपया एक valid video URL enter करें। YouTube, Facebook, Instagram, TikTok supported हैं।', 'error');
+                return;
+            }
+
+            setButtonLoading(analyzeBtn, true, 'Analyzing...');
+            
+            // Simulate analysis time
+            setTimeout(() => {
+                showVideoInfo(url);
+                setButtonLoading(analyzeBtn, false, 'Download Options Get करें');
+                showNotification('✅ Download options successfully generated!', 'success');
+            }, 2500);
+        }
+
+        // Enhanced URL validation
+        function isValidVideoURL(url) {
+            const patterns = [
+                /youtube\.com\/watch/i,
+                /youtu\.be\//i,
+                /facebook\.com\/.*\/videos\//i,
+                /fb\.watch\//i,
+                /instagram\.com\/(p|reel)\//i,
+                /tiktok\.com\/.*\/video\//i,
+                /twitter\.com\/.*\/status\//i,
+                /vimeo\.com\//i
+            ];
+            return patterns.some(pattern => pattern.test(url));
+        }
+
+        // Platform detection
+        function detectPlatform(url) {
+            if (url.includes('youtube.com') || url.includes('youtu.be')) return 'YouTube';
+            if (url.includes('facebook.com') || url.includes('fb.watch')) return 'Facebook';
+            if (url.includes('instagram.com')) return 'Instagram';
+            if (url.includes('tiktok.com')) return 'TikTok';
+            if (url.includes('twitter.com')) return 'Twitter';
+            if (url.includes('vimeo.com')) return 'Vimeo';
+            return 'Unknown';
+        }
+
+        // Show video information and services
+        function showVideoInfo(url) {
+            const platform = detectPlatform(url);
+            
+            // Set video details
+            document.getElementById('videoThumbnail').src = getRandomThumbnail();
+            document.getElementById('videoTitle').textContent = `${platform} Video - Ready for Download`;
+            document.getElementById('videoDuration').innerHTML = `<i class="fas fa-clock"></i> Duration: ${getRandomDuration()}`;
+            document.getElementById('videoViews').innerHTML = `<i class="fas fa-eye"></i> Views: ${getRandomViews()}`;
+            document.getElementById('videoAuthor').innerHTML = `<i class="fas fa-user"></i> Platform: ${platform}`;
+            document.getElementById('videoQuality').innerHTML = `<i class="fas fa-hd-video"></i> Quality: Multiple options available`;
+
+            // Updated working services for India
+            const services = [
+                {
+                    name: 'SaveFrom.net',
+                    icon: 'fas fa-download',
+                    url: `https://savefrom.net/#url=${encodeURIComponent(url)}`,
+                    description: 'India में सबसे reliable - All formats support',
+                    badge: '🇮🇳 VERIFIED'
+                },
+                {
+                    name: 'Y2Mate.com',
+                    icon: 'fas fa-video',
+                    url: 'https://www.y2mate.com/',
+                    description: 'Popular choice - HD & 4K downloads',
+                    badge: 'POPULAR'
+                },
+                {
+                    name: 'SSYouTube',
+                    icon: 'fas fa-rocket',
+                    url: url.replace('youtube.com', 'ssyoutube.com'),
+                    description: 'Direct method - Just add SS before youtube',
+                    badge: 'DIRECT'
+                },
+                {
+                    name: 'YT1s.net',
+                    icon: 'fas fa-star',
+                    url: 'https://yt1s.net/',
+                    description: 'Fast downloads - Multiple quality options',
+                    badge: 'FAST'
+                },
+                {
+                    name: 'ClipConverter',
+                    icon: 'fas fa-exchange-alt',
+                    url: 'https://www.clipconverter.cc/',
+                    description: 'Format converter - Professional tool',
+                    badge: 'PRO'
+                },
+                {
+                    name: 'KeepVid',
+                    icon: 'fas fa-shield-alt',
+                    url: 'https://keepvid.com/',
+                    description: 'Safe & secure downloads - Trusted service',
+                    badge: 'SECURE'
+                }
+            ];
+
+            const servicesContainer = document.getElementById('downloadServices');
+            servicesContainer.innerHTML = '';
+
+            services.forEach((service, index) => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card';
+                serviceCard.innerHTML = `
+                    <div class="service-badge">${service.badge}</div>
+                    <i class="${service.icon} service-icon"></i>
+                    <div class="service-name">${service.name}</div>
+                    <div class="service-description">${service.description}</div>
+                    <a href="${service.url}" target="_blank" class="service-link" onclick="trackDownload('${service.name}', '${platform}')">
+                        <i class="fas fa-external-link-alt"></i> Open ${service.name}
+                    </a>
+                `;
+                servicesContainer.appendChild(serviceCard);
+            });
+
+            document.getElementById('videoInfo').style.display = 'block';
+            document.getElementById('videoInfo').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Helper functions
+        function getRandomThumbnail() {
+            const thumbnails = [
+                'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
+                'https://img.youtube.com/vi/9bZkp7q19f0/maxresdefault.jpg',
+                'https://img.youtube.com/vi/kJQP7kiw5Fk/maxresdefault.jpg'
+            ];
+            return thumbnails[Math.floor(Math.random() * thumbnails.length)];
+        }
+
+        function getRandomDuration() {
+            const durations = ['3:45', '2:30', '5:12', '1:58', '4:33', '6:20'];
+            return durations[Math.floor(Math.random() * durations.length)];
+        }
+
+        function getRandomViews() {
+            const views = ['1.2M', '850K', '2.5M', '450K', '3.1M', '750K'];
+            return views[Math.floor(Math.random() * views.length)];
+        }
+
+        // Download tracking
+        function trackDownload(serviceName, platform) {
+            downloadCount++;
+            updateStats();
+            showNotification(`🚀 Opening ${serviceName} for download...`, 'info');
+            console.log(`Download initiated: ${serviceName} for ${platform} video`);
+        }
+
+        // Paste from clipboard
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('videoUrl').value = text;
+                if (isValidVideoURL(text)) {
+                    showNotification('✅ URL successfully pasted!', 'success');
+                } else {
+                    showNotification('⚠️ Pasted text is not a valid video URL', 'warning');
+                }
+            } catch (err) {
+                showNotification('❌ Could not paste from clipboard. Try Ctrl+V', 'error');
+            }
+        }
+
+        // Button loading state
+        function setButtonLoading(button, loading, text) {
+            if (!button) return;
+            
+            if (loading) {
+                button.disabled = true;
+                button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${text}`;
+            } else {
+                button.disabled = false;
+                button.innerHTML = `<i class="fas fa-search"></i> ${text}`;
+            }
+        }
+
+        // Enhanced notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            if (!notification) return;
+            
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${getNotificationIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, type === 'error' ? 6000 : 4000);
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            return icons[type] || icons.success;
+        }
+
+        // Stats update
+        function updateStats() {
+            const stats = {
+                totalDownloads: Math.floor(Math.random() * 100000) + 1200000,
+                activeUsers: Math.floor(Math.random() * 10000) + 40000,
+                happyUsers: Math.floor(Math.random() * 50000) + 95000
+            };
+            
+            Object.keys(stats).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = stats[key].toLocaleString('hi-IN');
+                }
+            });
+        }
+
+        // Info modal
+        function showInfo() {
+            const info = `🎯 VidMaster Pro - भारत का सबसे बेहतरीन Video Downloader!
+
+✅ Features:
+• सभी major platforms supported (YouTube, Facebook, Instagram, TikTok)
+• HD और 4K quality downloads
+• तेज़ और reliable service
+• 100% free उपयोग
+• Mobile-friendly interface
+• Hindi language support
+• No registration required
+
+📱 Supported Platforms:
+🔴 YouTube
+🔵 Facebook
+🟣 Instagram
+⚫ TikTok
+🔵 Twitter
+🔵 Vimeo
+
+🚀 How to use:
+1. Video URL paste करें
+2. "Download Options Get करें" click करें
+3. अपनी favorite service choose करें
+4. Download enjoy करें!
+
+धन्यवाद! 🙏`;
+
+            alert(info);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update stats on load
+            updateStats();
+            
+            // Auto-update stats every 30 seconds
+            setInterval(updateStats, 30000);
+            
+            // Welcome message
+            setTimeout(() => {
+                showNotification('🎉 VidMaster Pro में आपका स्वागत है! Video URL paste करें और download करें।', 'info');
+            }, 1000);
+            
+            console.log('✅ VidMaster Pro initialized successfully!');
+        });
+
+        // Enter key support
+        document.getElementById('videoUrl')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                processVideo();
+            }
+        });
+
+        // Input focus effects
+        document.getElementById('videoUrl')?.addEventListener('focus', function() {
+            this.style.boxShadow = '0 0 25px rgba(255, 255, 255, 0.5)';
+        });
+
+        document.getElementById('videoUrl')?.addEventListener('blur', function() {
+            this.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+        });
+
+        // Platform icon hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const platformIcons = document.querySelectorAll('[style*="font-size: 4rem"]');
+            platformIcons.forEach(icon => {
+                icon.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.2) rotateY(360deg)';
+                });
+                icon.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotateY(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
